@@ -1,5 +1,9 @@
 import requests
+import requests_cache
 import questionary
+
+requests_cache.install_cache('global_cache', expire_after=600)
+
 
 city = questionary.text("enter the city name: ").ask()
 
@@ -22,5 +26,5 @@ url = f"https://api.open-meteo.com/v1/forecast?latitude={ltd}&longitude={lng}&cu
 
 response = requests.get(url)
 data = response.json()
-print(data)
+print(city, "temperature: ", data["current_weather"]["temperature"])
 
